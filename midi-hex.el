@@ -179,7 +179,7 @@
 
 (defun midi-extract-rectangle-line (startcol endcol lines)
   "Bug-fixed(?) version of extract-rectangle-line that preserves tabs."
-  (when (eq major-mode 'midi-hex-mode)
+  (when (derived-mode-p 'midi-hex-mode)
     (let (start end begextra endextra line)
       (move-to-column startcol)
       (setq start (point)
