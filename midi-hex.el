@@ -12,8 +12,8 @@
 
 (defvar-keymap midi-hex-mode-map
   "C-c TAB" #'midi-cleanup
-  "M-<right>" #'midi-next-tab-stop
-  "M-<left>" #'midi-prev-tab-stop
+  "TAB" #'move-to-tab-stop
+  "<backtab>" #'backward-sentence
   "C-M-<right>" #'midi-increase-hex-digit
   "C-M-<left>" #'midi-decrease-hex-digit
   "C-c C-p" #'midi-build
@@ -29,18 +29,6 @@
   (interactive "r")
   (delete-trailing-whitespace start end)
   (tabify start end))
-
-(defun midi-next-tab-stop ()
-  "Move point to next defined tab-stop column."
-  (interactive "^")
-  (move-to-tab-stop))
-
-(defun midi-prev-tab-stop ()
-  "Move point to previous defined tab-stop column."
-  (interactive "^")
-  (let ((prevtab (indent-next-tab-stop (current-column) t)))
-    (when (wholenump prevtab)
-      (move-to-column prevtab t))))
 
 (defun midi-forward-sentance (arg)
   (if (>= arg 0)
