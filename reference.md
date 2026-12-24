@@ -60,7 +60,7 @@
 ## Meta Commands
 
 - `tpqn` Ticks Per Quarter Note (must be first)
-- `mode` MIDI Mode / Reset (GM, GM2, GS, XG)
+- `mode` MIDI Mode / Reset (GM, GM2, GS, XG, OFF)
 - `stop` End of Track (must be last)
 - `sysx` Raw SysEx bytes
 - `soff` All Sound Off (all channels)
