@@ -2,6 +2,7 @@
 
 (require 'compile)
 (require 'python)
+(require 'rect)
 (require 'thingatpt)
 
 (defvar midi-hex-mode-syntax-table
@@ -173,6 +174,33 @@
   "Send GM reset command"
   (interactive)
   (midi--send ">mode\tgm\n"))
+
+(defun midi-extract-rectangle-line (startcol endcol lines)
+  "Bug-fixed(?) version of extract-rectangle-line that preserves tabs."
+  (when (eq major-mode 'midi-hex-mode)
+    (let (start end begextra endextra line)
+      (move-to-column startcol)
+      (setq start (point)
+	    begextra (- (current-column) startcol))
+      (move-to-column endcol)
+      ;; From operate-on-rectangle:
+      ;; If we overshot, move back one character so that endextra will be positive.
+      (if (> (current-column) endcol)
+          (backward-char 1))
+      (setq end (point)
+	    endextra (- endcol (current-column)))
+      (setq line (buffer-substring start end))
+      (if (< begextra 0)
+	  (setq endextra (+ endextra begextra)
+		begextra 0))
+      (if (or (> begextra 0) (> endextra 0))
+	  (setq line (concat (spaces-string begextra)
+			     line
+			     (spaces-string endextra))))
+      (setcdr lines (cons line (cdr lines))))
+    t))
+
+(advice-add 'extract-rectangle-line :before-until #'midi-extract-rectangle-line)
 
 (define-derived-mode midi-hex-mode prog-mode "MIDI"
   "Major mode for editing MIDI-Hex files."
