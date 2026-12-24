@@ -163,7 +163,9 @@
   "Send current line to the MIDI synth, and move to the next line."
   (interactive)
   (midi-play-line)
-  (next-logical-line))
+  (next-logical-line)
+  ;; Hack to preserve temporary-goal-column
+  (setf this-command 'next-line))
 
 (defun midi-all-sound-off ()
   "Send all-sound-off command for each channel."
