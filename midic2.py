@@ -5,6 +5,8 @@ from dataclasses import dataclass, field
 from enum import Enum
 logger = logging.getLogger(__name__)
 
+NO_KEY = -1
+
 class MidiStandard(Enum):
 	NONE = 'OFF'
 	GM   = 'GM'
@@ -16,7 +18,7 @@ class MidiStandard(Enum):
 class ColumnState:
 	channel: int = 0
 	mute: bool = False
-	held_key: int = -1
+	held_key: int = NO_KEY
 	interp_from: int = 0
 
 @dataclass
@@ -93,10 +95,10 @@ def play_note(args: argparse.Namespace, state: State, col: ColumnState, key: int
 	col.held_key = key
 
 def release_note(args: argparse.Namespace, state: State, col: ColumnState, key: int, vel: int):
-	if key != -1:
+	if key != NO_KEY:
 		write_col_midi_event(args, state, col, [0x80, key, vel])
 	if col.held_key == key:
-		col.held_key = -1
+		col.held_key = NO_KEY
 
 def write_reset_message(args: argparse.Namespace, state: State):
 	match state.standard:
@@ -267,7 +269,7 @@ def process_line(args: argparse.Namespace, state: State, line: str):
 				raise ParseError(f'Unknown standard name: {fields[1]}')
 			write_reset_message(args, state)
 			for col in state.columns:
-				col.held_key = -1
+				col.held_key = NO_KEY
 		case 'stop':
 			validate_cmd_fields(cmd, fields, 1)
 			write_meta_event(args, state, 0x2F, [])
