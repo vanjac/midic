@@ -304,24 +304,20 @@ def main() -> int:
 	parser.add_argument('-i', '--input', default='-', type=argparse.FileType('r'))
 	parser.add_argument('-o', '--output', default='-', type=argparse.FileType('wb'))
 	parser.add_argument('-f', '--format', default='smf', choices=['hex', 'smf', 'event', 'port'])
-	parser.add_argument('-p', '--portname', default='*')
+	parser.add_argument('-p', '--portname')
 	args = parser.parse_args()
 	if args.format == 'smf' and not args.output.seekable():
 		logger.error('SMF output must be a seekable file')
 		return 1
 
 	if args.format == 'port':
-		import fnmatch, rtmidi # type: ignore
-		args.midiout = rtmidi.MidiOut()
-		ports = args.midiout.get_ports()
-		logger.info('Ports available:\n' + ''.join(f'  {name}\n' for name in ports))
-		pattern = args.portname.lower()
-		portidx = next((i for i,p in enumerate(ports) if fnmatch.fnmatch(p.lower(), pattern)), None)
-		if portidx is None:
-			logger.error('No matching port')
+		import fnmatch, rtmidi.midiutil # type: ignore
+		rtmidi.midiutil.list_output_ports()
+		try:
+			args.midiout, _ = rtmidi.midiutil.open_midioutput(port=args.portname, interactive=False)
+		except rtmidi.InvalidPortError:
+			logger.error('No MIDI port selected')
 			return 1
-		logger.info(f'Selected port: {ports[portidx]}')
-		args.midiout.open_port(portidx)
 
 	state = State()
 	status = 0
