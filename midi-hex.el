@@ -140,9 +140,9 @@
   (with-current-buffer (get-buffer-create midi-comint-buffer-name)
     (unless (derived-mode-p 'comint-mode)
       (comint-mode))
-    (comint-exec (current-buffer) midi-comint-buffer-name midi-comint-program nil nil)
-    (midi-gm-reset))
-  (message "Started MIDI synth"))
+    (comint-exec (current-buffer) midi-comint-buffer-name midi-comint-program nil nil))
+  (midi-gm-reset)
+  (display-buffer midi-comint-buffer-name))
 
 (defun midi-stop ()
   "Stop MIDI synth process."
