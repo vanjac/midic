@@ -311,7 +311,7 @@ def main() -> int:
 		return 1
 
 	if args.format == 'port':
-		import fnmatch, rtmidi.midiutil # type: ignore
+		import rtmidi.midiutil # type: ignore
 		rtmidi.midiutil.list_output_ports()
 		try:
 			args.midiout, _ = rtmidi.midiutil.open_midioutput(port=args.portname, interactive=False)
