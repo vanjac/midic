@@ -304,7 +304,7 @@ def main() -> int:
 	parser.add_argument('-i', '--input', default='-', type=argparse.FileType('r'))
 	parser.add_argument('-o', '--output', default='-', type=argparse.FileType('wb'))
 	parser.add_argument('-f', '--format', default='smf', choices=['hex', 'smf', 'event', 'port'])
-	parser.add_argument('-p', '--portname')
+	parser.add_argument('-p', '--portname', default='')
 	args = parser.parse_args()
 	if args.format == 'smf' and not args.output.seekable():
 		logger.error('SMF output must be a seekable file')
