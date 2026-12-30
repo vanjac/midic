@@ -144,6 +144,8 @@ def write_header(args: argparse.Namespace, tpqn: int):
 	]))
 
 def process_event(args: argparse.Namespace, state: State, col: ColumnState, field: str, t: float):
+	if len(field) >= 8:
+		raise ParseError(f'Column too wide: {field}')
 	evstr = re.sub(r' ', '', field)
 	if not evstr:
 		return
