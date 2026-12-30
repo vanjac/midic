@@ -281,6 +281,8 @@ def process_line(args: argparse.Namespace, state: State, line: str):
 				raise ParseError(f'Invalid hex: {fields[1]}')
 			write_sysex(args, state, msg)
 		case 'soff':
+			for col in state.columns:
+				release_note(args, state, col, col.held_key, 0x7F)
 			for c in range(0, 16):
 				write_midi_event(args, state, [0xB0 | c, 0x78, 0x00])
 		case 'text':
