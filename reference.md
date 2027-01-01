@@ -45,17 +45,24 @@
 
 ### Controllers
 
-- `B 00vv` Bank MSB; change to rhythm channel (`78`) or melodic channel (`79`)
+Standard:
+
 - `B 01vv` Modulation (Vibrato)
 - `B 07vv` Channel Volume. Default: `64`
 - `B 0Avv` Channel Panning. Default: `40`
 - `B 0Bvv` Expression. Default: `7F`
-- `B 40vv` Sustain
-- `B 7800` All Sound Off
+- `B 40vv` Sustain On/Off
 - `B 7900` Reset All Controllers
 - `B 80vv` Pitch Bend Range
 - `B 81vv` Fine Tune
 - `B 82vv` Coarse Tune
+
+Extended:
+
+- `B 00vv` Bank MSB; change to rhythm channel (`78`) or melodic channel (`79`)
+- `B 05vv` Portamento Time
+- `B 41vv` Portamento On/Off
+- `B 7800` All Sound Off
 
 ## Meta Commands
 
